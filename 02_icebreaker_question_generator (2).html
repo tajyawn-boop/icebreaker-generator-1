@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>아이스브레이킹 질문 · X를 찾아서</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Gmarket+Sans:wght@500;700&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<style>
+  /* ===== ICEBREAKER — BRIGHT CARD-DECK — orange/coral, cards as centerpiece ===== */
+  :root{
+    --bg:#fff6ec; --card:#ffffff; --ink:#3a2415; --ink-soft:#7a6353;
+    --ink-faint:#b6a292; --line:#f0e2d2;
+    --sun:#ff8a3d; --sun2:#ffb43d; --sun-dp:#d95f1e;
+    --coral:#ff6b5e; --coral-dk:#e34b3e; --coral-soft:#ffe4e0;
+    --berry:#9b5de5; --teal:#1fb6a8; --gold:#ffce3d;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{
+    background:var(--bg);color:var(--ink);min-height:100vh;
+    font-family:'Gowun Dodum',sans-serif;line-height:1.7;
+  }
+
+  /* ===== SUNNY HERO (intro) ===== */
+  .sun-hero{
+    position:relative;overflow:hidden;text-align:center;
+    background:linear-gradient(165deg, var(--sun2) 0%, var(--sun) 48%, var(--coral) 100%);
+    padding:30px 22px 96px;
+  }
+  .sun-hero .brand{position:absolute;top:18px;left:22px;display:flex;
+    align-items:center;gap:9px;z-index:6;}
+  .sun-hero .brand .badge{font-family:'Jua',sans-serif;font-size:1.1rem;
+    width:36px;height:36px;border-radius:11px;background:#fff;color:var(--sun-dp);
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 4px 0 rgba(0,0,0,.18);}
+  .sun-hero .brand .bt{font-family:'Jua',sans-serif;font-size:1.2rem;color:#fff;}
+  .sun-hero .brand .bt span{color:#fff3c4;}
+
+  /* confetti dots */
+  .confetti{position:absolute;border-radius:2px;pointer-events:none;
+    animation:drift 5s ease-in-out infinite;}
+  @keyframes drift{0%,100%{transform:translateY(0) rotate(0);}
+    50%{transform:translateY(-16px) rotate(22deg);}}
+
+  .sun-hero .inner{position:relative;z-index:4;}
+  .sun-hero .kicker{display:inline-block;font-family:'Jua',sans-serif;
+    font-size:.92rem;color:var(--sun-dp);background:#fff;padding:6px 20px;
+    border-radius:30px;box-shadow:0 4px 0 rgba(0,0,0,.16);letter-spacing:.04em;}
+
+  /* fanned card stack */
+  .fan{position:relative;height:148px;margin:26px auto 6px;width:230px;}
+  .fan .fc{position:absolute;left:50%;top:10px;width:104px;height:128px;
+    margin-left:-52px;border-radius:14px;background:#fff;
+    box-shadow:0 8px 18px rgba(0,0,0,.2);display:flex;align-items:center;
+    justify-content:center;font-family:'Jua',sans-serif;font-size:2.4rem;}
+  .fan .fc1{transform:rotate(-18deg) translateX(-46px);color:var(--coral);}
+  .fan .fc2{transform:rotate(0deg);z-index:3;color:var(--berry);
+    animation:cardbob 2.8s ease-in-out infinite;}
+  .fan .fc3{transform:rotate(18deg) translateX(46px);color:var(--teal);}
+  @keyframes cardbob{0%,100%{transform:rotate(0) translateY(0);}
+    50%{transform:rotate(0) translateY(-10px);}}
+
+  .sun-hero h1{font-family:'Jua',sans-serif;font-size:3.3rem;color:#fff;
+    line-height:1.05;margin:10px 0 6px;text-shadow:0 5px 0 rgba(0,0,0,.16);}
+  .sun-hero .lead{color:#fff2e4;font-size:1.05rem;max-width:440px;margin:0 auto;}
+  .sun-hero .wave{position:absolute;left:0;right:0;bottom:-1px;z-index:3;
+    width:100%;height:60px;display:block;}
+
+  .wrap{max-width:760px;margin:0 auto;padding:0 22px 100px;}
+  .wrap.pulled{margin-top:-48px;position:relative;z-index:6;}
+
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:18px;
+    padding:26px;margin-bottom:18px;box-shadow:0 8px 24px rgba(217,95,30,.08);}
+  .panel-title{font-family:'Jua',sans-serif;font-size:1.15rem;margin-bottom:18px;
+    display:flex;align-items:center;gap:8px;}
+  .panel-title::before{content:"";width:6px;height:20px;background:var(--sun);
+    border-radius:3px;}
+
+  .field{margin-bottom:20px;}
+  .field:last-child{margin-bottom:0;}
+  .field .lab{font-size:.88rem;color:var(--ink-soft);margin-bottom:9px;}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;}
+  .chip{font-size:.88rem;padding:9px 16px;border:1.5px solid var(--line);
+    border-radius:24px;background:var(--card);color:var(--ink-soft);
+    cursor:pointer;transition:all .15s;}
+  .chip:hover{border-color:var(--sun);color:var(--sun-dp);}
+  .chip.on{background:var(--sun);color:#fff;border-color:var(--sun);
+    font-weight:bold;}
+
+  .btn{width:100%;padding:16px;border:none;border-radius:14px;cursor:pointer;
+    font-family:'Jua',sans-serif;font-size:1.1rem;transition:all .15s;}
+  .btn-primary{background:var(--coral);color:#fff;box-shadow:0 5px 0 var(--coral-dk);}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 7px 0 var(--coral-dk);}
+  .btn-primary:active{transform:translateY(3px);box-shadow:0 2px 0 var(--coral-dk);}
+  .btn-ghost{background:var(--card);color:var(--ink-soft);
+    border:1.5px solid var(--line);}
+  .btn-ghost:hover{border-color:var(--sun);color:var(--sun-dp);}
+  .btn+.btn{margin-top:10px;}
+
+  /* drawn cards */
+  #deck{margin-top:6px;}
+  .deck-head{font-family:'Jua',sans-serif;text-align:center;font-size:1.1rem;
+    color:var(--sun-dp);margin:8px 0 20px;}
+  .qcards{display:grid;gap:14px;}
+  .qc{border-radius:18px;padding:22px 22px;color:#fff;position:relative;
+    box-shadow:0 8px 20px rgba(0,0,0,.14);
+    animation:pop .45s cubic-bezier(.2,.9,.3,1.2) backwards;}
+  @keyframes pop{from{opacity:0;transform:scale(.85) translateY(14px);}
+    to{opacity:1;transform:none;}}
+  .qc:nth-child(5n+1){background:linear-gradient(135deg,var(--coral),var(--coral-dk));}
+  .qc:nth-child(5n+2){background:linear-gradient(135deg,var(--sun),var(--sun-dp));}
+  .qc:nth-child(5n+3){background:linear-gradient(135deg,var(--berry),#7a3fc4);}
+  .qc:nth-child(5n+4){background:linear-gradient(135deg,var(--teal),#138a7f);}
+  .qc:nth-child(5n+5){background:linear-gradient(135deg,#f7a93d,var(--sun-dp));}
+  .qc .qc-top{display:flex;justify-content:space-between;align-items:center;
+    margin-bottom:12px;}
+  .qc .qc-no{font-family:'Jua',sans-serif;font-size:1.6rem;
+    opacity:.55;line-height:1;}
+  .qc .qc-tag{font-family:'Jua',sans-serif;font-size:.74rem;
+    background:rgba(255,255,255,.25);padding:4px 12px;border-radius:14px;}
+  .qc .qc-q{font-family:'Jua',sans-serif;font-size:1.32rem;line-height:1.55;}
+
+  .deck-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px;}
+
+  @media(max-width:560px){
+    .sun-hero{padding:24px 16px 84px;}
+    .sun-hero h1{font-size:2.5rem;}
+    .wrap{padding:0 16px 80px;}
+    .deck-actions{grid-template-columns:1fr;}
+  }
+  @media print{
+    .sun-hero,.panel,.btn,.deck-actions{display:none!important;}
+    body{background:#fff;}
+    .qc{color:#000!important;background:#fff!important;
+      border:2px solid #000;box-shadow:none;page-break-inside:avoid;}
+    .qc .qc-tag{background:#eee!important;color:#000;}
+    .qc .qc-no{color:#999;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== SUNNY INTRO ===== -->
+<div class="sun-hero" id="hero">
+  <div class="brand">
+    <span class="badge">X</span>
+    <span class="bt">X<span>를</span> 찾아서</span>
+  </div>
+  <!-- confetti injected by JS -->
+  <div class="inner">
+    <span class="kicker">마음을 여는 첫 질문</span>
+    <div class="fan">
+      <div class="fc fc1">?</div>
+      <div class="fc fc2">♥</div>
+      <div class="fc fc3">?</div>
+    </div>
+    <h1>아이스브레이킹 질문</h1>
+    <p class="lead">조건을 고르고 카드를 뽑으면, 우리 조 이야기가 시작돼요!</p>
+  </div>
+  <svg class="wave" viewBox="0 0 1440 60" preserveAspectRatio="none">
+    <path d="M0,30 C240,4 480,56 720,32 C960,8 1200,52 1440,28 L1440,60 L0,60 Z"
+      fill="#fff6ec"></path>
+  </svg>
+</div>
+
+<div class="wrap pulled">
+
+  <div class="panel">
+    <div class="panel-title">카드 뽑기 설정</div>
+    <div class="field">
+      <div class="lab">언제 사용하나요?</div>
+      <div class="chips" id="g_day"></div>
+    </div>
+    <div class="field">
+      <div class="lab">대상 학년</div>
+      <div class="chips" id="g_grade"></div>
+    </div>
+    <div class="field">
+      <div class="lab">분위기</div>
+      <div class="chips" id="g_mood"></div>
+    </div>
+    <div class="field">
+      <div class="lab">뽑을 카드 수</div>
+      <div class="chips" id="g_count"></div>
+    </div>
+  </div>
+
+  <button class="btn btn-primary" onclick="draw()">질문 카드 뽑기</button>
+
+  <div id="deck"></div>
+
+</div>
+
+<script>
+/* confetti */
+(function(){
+  const hero=document.getElementById('hero');
+  const cols=['#fff','#fff3c4','#ffd0c8','#ffe9a8'];
+  for(let i=0;i<16;i++){
+    const c=document.createElement('div');c.className='confetti';
+    const sz=Math.random()*10+6;
+    c.style.width=sz+'px';c.style.height=sz+'px';
+    c.style.background=cols[i%cols.length];
+    c.style.left=Math.random()*94+'%';
+    c.style.top=Math.random()*82+'%';
+    c.style.opacity=(Math.random()*.4+.3);
+    c.style.animationDelay=(Math.random()*5)+'s';
+    if(Math.random()<.5)c.style.borderRadius='50%';
+    hero.appendChild(c);
+  }
+})();
+
+const BANK={
+  light:[
+    {q:"오늘 아침 일어나서 가장 먼저 한 생각은?",tag:"가벼움"},
+    {q:"내 휴대폰 배경화면은 무엇이고, 왜 그걸로 했어?",tag:"가벼움"},
+    {q:"무인도에 딱 세 가지만 가져갈 수 있다면?",tag:"가벼움"},
+    {q:"최근에 나를 가장 크게 웃게 한 일은?",tag:"가벼움"},
+    {q:"내가 가진 의외의 능력이나 취미 한 가지는?",tag:"가벼움"},
+    {q:"여름방학 하면 떠오르는 한 단어는?",tag:"가벼움"},
+    {q:"우리 조 이름을 내 맘대로 짓는다면?",tag:"가벼움"},
+    {q:"지금 가장 먹고 싶은 음식은? 이유도!",tag:"가벼움"},
+  ],
+  warm:[
+    {q:"올해 나에게 가장 큰 힘이 되어준 사람은?",tag:"관계"},
+    {q:"친구에게 듣고 싶은 한마디가 있다면?",tag:"관계"},
+    {q:"요즘 내 마음의 날씨를 한 단어로?",tag:"마음"},
+    {q:"고맙다고 말하고 싶었지만 못 한 적 있어?",tag:"관계"},
+    {q:"나를 가장 잘 아는 사람은 누구야?",tag:"관계"},
+    {q:"이번 수련회에서 더 친해지고 싶은 사람은?",tag:"관계"},
+    {q:"힘들 때 나는 주로 어떻게 견뎌?",tag:"마음"},
+  ],
+  faith:[
+    {q:"'하나님의 방식'과 '세상의 방식'은 뭐가 다를까?",tag:"신앙"},
+    {q:"학교에서 인정받으려면 뭐가 필요하다고 느껴?",tag:"세계관"},
+    {q:"하나님은 나를 어떤 기준으로 보실까?",tag:"신앙"},
+    {q:"다니엘처럼 '아니요'라고 말하기 어려웠던 순간은?",tag:"1일차"},
+    {q:"내가 가장 많이 의존하는 건 뭘까? (성적·외모·관계)",tag:"2일차"},
+    {q:"'헛되다'고 느껴본 적 있어? 언제?",tag:"2일차"},
+    {q:"이번 수련회에서 하나님께 가장 듣고 싶은 한마디는?",tag:"신앙"},
+    {q:"기도가 가장 잘 되는 순간은 언제야?",tag:"신앙"},
+    {q:"학교로 돌아가면 바꾸고 싶은 것 하나는?",tag:"3일차"},
+  ],
+  deep:[
+    {q:"최근 가장 무너졌던 순간과, 그때 붙잡았던 것은?",tag:"깊은나눔"},
+    {q:"아무에게도 말 못한 고민이 있다면, 그 무게는?",tag:"깊은나눔"},
+    {q:"나는 지금 어느 왕국의 방식으로 살고 있을까?",tag:"깊은나눔"},
+    {q:"하나님을 신뢰 못하게 만드는 가장 큰 이유는?",tag:"깊은나눔"},
+    {q:"내 인생을 그래프로 그리면 지금은 어디쯤?",tag:"깊은나눔"},
+    {q:"용서하고 싶지만 아직 못 한 사람이나 일이 있어?",tag:"깊은나눔"},
+  ]
+};
+const OPTS={
+  day:[['아무때나','all'],['1일차·첫만남','d1'],['2일차·깊어지기','d2'],['3일차·파송','d3']],
+  grade:[['중등부','mid'],['고등부','high'],['전체','all']],
+  mood:[['아주 가볍게','light'],['따뜻하게','warm'],['신앙 나눔','faith'],['깊은 나눔','deep']],
+  count:[['3장','3'],['5장','5'],['7장','7']]
+};
+const state={day:'all',grade:'all',mood:'warm',count:'5'};
+function chips(key,id){
+  const el=document.getElementById(id);
+  OPTS[key].forEach(([label,val])=>{
+    const c=document.createElement('div');c.className='chip';c.textContent=label;
+    if(state[key]===val)c.classList.add('on');
+    c.onclick=()=>{state[key]=val;
+      [...el.children].forEach(x=>x.classList.remove('on'));c.classList.add('on');};
+    el.appendChild(c);
+  });
+}
+chips('day','g_day');chips('grade','g_grade');chips('mood','g_mood');chips('count','g_count');
+
+function pool(){
+  let arr=[...BANK[state.mood]];
+  if(state.day!=='all'){
+    const t={d1:'1일차',d2:'2일차',d3:'3일차'}[state.day];
+    arr=[...BANK.faith.filter(x=>x.tag===t),...arr];
+  }
+  if(state.grade==='mid'&&state.mood==='deep')arr=[...BANK.warm,...arr];
+  // de-dup by question
+  const seen=new Set();return arr.filter(x=>{
+    if(seen.has(x.q))return false;seen.add(x.q);return true;});
+}
+function draw(){
+  let p=pool();
+  for(let i=p.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));
+    [p[i],p[j]]=[p[j],p[i]];}
+  const n=Math.min(parseInt(state.count),p.length);
+  const picked=p.slice(0,n);
+  const deck=document.getElementById('deck');
+  deck.innerHTML=`<div class="deck-head">✦ 오늘 우리 조의 질문 카드 ${n}장 ✦</div>`;
+  const grid=document.createElement('div');grid.className='qcards';
+  picked.forEach((c,i)=>{
+    const el=document.createElement('div');el.className='qc';
+    el.style.animationDelay=(i*0.09)+'s';
+    el.innerHTML=`<div class="qc-top">
+        <span class="qc-no">Q${i+1}</span>
+        <span class="qc-tag">${c.tag}</span></div>
+      <div class="qc-q">${c.q}</div>`;
+    grid.appendChild(el);
+  });
+  deck.appendChild(grid);
+  const act=document.createElement('div');act.className='deck-actions';
+  const again=document.createElement('button');again.className='btn btn-primary';
+  again.textContent='다시 뽑기';again.onclick=draw;
+  const print=document.createElement('button');print.className='btn btn-ghost';
+  print.textContent='카드 인쇄하기';print.onclick=()=>window.print();
+  act.appendChild(again);act.appendChild(print);
+  deck.appendChild(act);
+  deck.scrollIntoView({behavior:'smooth',block:'start'});
+}
+</script>
+</body>
+</html>
